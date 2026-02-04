@@ -38,6 +38,13 @@ export function buildQFilter(activeFilters, systemSettings, returnType = 'legacy
         qfilter.push(`${fPrefix}(src_ip:"${filters[i].value}" OR dest_ip:"${filters[i].value}")`);
       } else if (IP_FIELDS.includes(filters[i].id)) {
         qfilter.push(`${fPrefix}${filters[i].id}:"${filters[i].value}"`);
+      } else if (filters[i].startsWith('dns.query')) {
+        // to support both dns.query and dns.queries
+        const idQueries = filters[i].id.replace('dns.query.', 'dns.queries.');
+        qfilter.push('(' +
+          `${fPrefix}${filters[i].id}:${filters[i].value}` + ' OR ' +
+          `${fPrefix}${idQueries}:${filters[i].value}` +
+        ')');
       } else if (filters[i].id === 'alert.tag') {
         const tagFilters = [];
         if (filters[i].value.untagged === true) {

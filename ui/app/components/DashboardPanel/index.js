@@ -42,7 +42,15 @@ const DashboardPanel = ({ panel, hideEmptyTiles, setPanelIsEmpty }) => {
     return response.data;
   };
 
-  const fields = panel.items.map(item => item.i).join(',');
+  const mapDNSField = (field) => {
+    // to support both dns.query and dns.queries
+    if (field.startsWith('dns.query')) {
+      return `${field},${field.replace('dns.query.', 'dns.queries.')}`;
+    }
+    return field;
+  };
+
+  const fields = panel.items.map(item => mapDNSField(item.i)).join(',');
 
   useAutorun(async () => {
     const data = await fetchData(fields, 5);
@@ -80,7 +88,7 @@ const DashboardPanel = ({ panel, hideEmptyTiles, setPanelIsEmpty }) => {
               data={data}
               loading={loading}
               emptyPanel={emptyPanel}
-              onLoadMore={() => setLoadMoreField({ block: item, field: item.i })}
+              onLoadMore={() => setLoadMoreField({ block: item, field: mapDNSField(item.i) })}
             />
           );
         })}
