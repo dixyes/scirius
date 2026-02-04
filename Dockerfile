@@ -18,7 +18,8 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #Base containers
-FROM python:3.11-slim-bookworm as base
+# FROM python:3.11-slim-bookworm as base
+FROM public.ecr.aws/docker/library/python:3.11-slim-bookworm as base
 RUN echo 'APT::Install-Recommends "0";' >> /etc/apt/apt.conf && \
   echo 'APT::Install-Suggests "0";' >> /etc/apt/apt.conf
 
